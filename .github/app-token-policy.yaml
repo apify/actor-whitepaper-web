@@ -1,0 +1,19 @@
+# Which workflows may get GitHub App tokens for this repository through apify/actions/get-github-app-token.
+# Read from the default branch by https://github.com/apify/github-app-oidc-server, see its README for the format.
+# apify-open-source-release-bot has no organization permissions; every rule still lists explicit `permissions`.
+version: 1
+apps:
+  apify-open-source-release-bot:
+    # actor-whitepaper's sync pushes the converted whitepaper pages to a new sync/* branch here and opens a PR into main.
+    - repository: apify/actor-whitepaper
+      workflow: .github/workflows/sync-to-astro.yml
+      refs:
+        - refs/heads/master
+      environments:
+        - automation
+      events:
+        - push
+        - workflow_dispatch
+      permissions:
+        contents: write
+        pull_requests: write
